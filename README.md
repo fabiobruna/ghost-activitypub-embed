@@ -12,15 +12,11 @@ A custom element (a.k.a. web component) to display the latest notes from a Ghost
 - Handles errors gracefully
 - Customizable with CSS
 
-More details: [https://muratcorlu.com/adding-ghost-social-web-notes-to-your-website-2/](https://muratcorlu.com/adding-ghost-social-web-notes-to-your-website-2/)
+Fork from: [https://muratcorlu.com/adding-ghost-social-web-notes-to-your-website-2/](https://muratcorlu.com/adding-ghost-social-web-notes-to-your-website-2/)
 
 ## Usage
 
 Import the component to your Ghost page (by Ghost's code injection or your template):
-
-```html
-<script src="https://cdn.jsdelivr.net/npm/@synapsmedia/ghost-activitypub-embed@latest/ghap-embed.min.js"></script>
-```
 
 And use it by adding component to wherever you want to show the feed:
 
