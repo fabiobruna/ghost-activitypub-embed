@@ -13,11 +13,9 @@ const styles = `
   font-family: var(--font-family);
   font-size: var(--font-size);
   max-width: 100%;
-  border-radius: var(--ghap-border-radius, 10px);
-  border-color: var(--border-color);
-  border-style: solid;
-  border-width: var(--ghap-border-width, 1px);
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 .feed-container :where(*:not(dialog)) {
   box-sizing: border-box;
@@ -25,8 +23,11 @@ const styles = `
   padding: 0;
 }
 .profile-header {
-  border-bottom: 1px solid var(--border-color);
+  background-color: var(--background-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
   padding-bottom: var(--padding);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 .profile-info-header {
   display: flex;
@@ -66,6 +67,7 @@ const styles = `
 }
 
 .profile-name {
+  font-weight: bold;
   font-size: 2.2em;
   padding-inline: var(--padding);
 }
@@ -77,9 +79,10 @@ const styles = `
 .profile-username {
   display: flex;
   gap: 5px;
+  color: rgb(124, 139, 154);
 }
 .profile-username a {
-  color: var(--ghap-text-color);
+  color: rgb(124, 139, 154);
   text-decoration: none;
 }
 .profile-username pre {
@@ -128,11 +131,14 @@ const styles = `
   --icon-size: var(--ghap-feed-item-icon-size, 40px);
   display: flex;
   flex-direction: column;
-  padding: var(--ghap-feed-vertical-gap, 1rem);
-  border-bottom: 1px solid var(--border-color);
+  padding: calc(var(--ghap-feed-vertical-gap, 1rem) * 1.5);
+  background-color: var(--background-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 .feed-item:last-child {
-  border-bottom: none;
+  /* No special rule needed for cards */
 }
 .feed-author {
   display: flex;
@@ -151,7 +157,7 @@ const styles = `
   flex-direction: column;
 }
 .feed-author .feed-author-meta .feed-author-name {
-  font-weight: 600;
+  font-weight: bold;
   font-size: 1.4em;
   color: rgb(21, 23, 26);
 }
@@ -160,9 +166,9 @@ const styles = `
   font-size: 1.3em;
 }
 .feed-item-content {
-  margin: 0.5em 0;
+  margin: 0.8em 0;
   padding-left: calc(var(--icon-size) + 1em);
-  font-size: 1.4em;
+  font-size: 1.6em;
   color: rgb(57, 64, 71);
 }
 .feed-item-article-preview {
@@ -192,7 +198,7 @@ const styles = `
   max-width: 100%;
   max-height: 200px;
   height: auto;
-  margin-top: 0.5rem;
+  margin-top: 1.2rem;
   border-radius: 4px;
 }
 .loading {
