@@ -286,7 +286,7 @@ class GhostActivityPubEmbed extends HTMLElement {
   }
 
   static get observedAttributes() {
-    return ['url', 'proxy', 'include-posts'];
+    return ['url', 'proxy', 'include-posts', 'locale'];
   }
 
   _profileData = null;
@@ -301,8 +301,8 @@ class GhostActivityPubEmbed extends HTMLElement {
    */
   formatDate(dateStr) {
     const date = new Date(dateStr);
-    return new Intl.DateTimeFormat('en-US', {
-      // year: 'numeric',
+    const locale = this.getAttribute('locale') || navigator.language || 'en-US';
+    return new Intl.DateTimeFormat(locale, {
       month: 'short',
       day: 'numeric',
     }).format(date);
@@ -527,7 +527,7 @@ class GhostActivityPubEmbed extends HTMLElement {
   }
 
   attributeChangedCallback(name, oldValue, newValue) {
-    if (name === 'url' && oldValue !== newValue) {
+    if (oldValue !== newValue) {
       this.fetchFeed();
     }
   }

@@ -35,6 +35,7 @@ You can use a Ghost HTNL Card to embed the component or edit your theme directly
 - `url` - The base URL of your Ghost blog with ActivityPub enabled. By default it's the domain of your current page.
 - `include-posts` - Include posts in the feed (default `false`)
 - `proxy` - Proxy URL to fetch the feed data through (optional)
+- `locale` - Locale for date formatting (e.g., `nl-NL`). Defaults to browser language or `en-US`.
 
 ### Styling
 
