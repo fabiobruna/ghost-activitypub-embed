@@ -67,6 +67,11 @@
       type="text" 
       value="https://muratcorlu.com"
       placeholder="Enter ActivityPub feed URL">
+    <div class="input-group">
+      <label>
+        <input id="include-posts" type="checkbox"> Include Blog Posts
+      </label>
+    </div>
     <button id="load-feed">Load Feed</button>
   </div>
 
@@ -80,9 +85,17 @@
     // Initialize the component with the ability to change URLs
     document.getElementById('load-feed').addEventListener('click', () => {
       const url = document.getElementById('feed-url').value.trim();
+      const includePosts = document.getElementById('include-posts').checked;
+      
       if (url) {
         const feedElement = document.querySelector('ghost-activitypub-embed');
         feedElement.setAttribute('url', url);
+        
+        if (includePosts) {
+          feedElement.setAttribute('include-posts', '');
+        } else {
+          feedElement.removeAttribute('include-posts');
+        }
       }
     });
   </script>

@@ -172,15 +172,19 @@ const styles = `
   color: rgb(57, 64, 71);
 }
 .feed-item-article-preview {
-  display: block;
+  display: flex;
+  flex-direction: column;
   text-decoration: none;
   color: inherit;
-  padding: 1rem;
   border: solid 1px var(--border-color);
   border-radius: 7px;
+  overflow: hidden;
 }
 .feed-item-article-preview:hover {
   background-color: var(--border-color);
+}
+.feed-item-article-info {
+  padding: 1rem;
 }
 .feed-item-article-preview h3 {
   margin: 0 0 0.5em 0;
@@ -196,10 +200,16 @@ const styles = `
 }
 .feed-item .feed-item-image {
   max-width: 100%;
-  max-height: 200px;
+  max-height: 400px;
+  width: 100%;
   height: auto;
+  object-fit: cover;
   margin-top: 1.2rem;
   border-radius: 4px;
+}
+.feed-item-article-preview .feed-item-image {
+  margin-top: 0;
+  border-radius: 0;
 }
 .loading {
   padding: 1rem;
@@ -331,15 +341,27 @@ class GhostActivityPubEmbed extends HTMLElement {
    * Format the feed item content based on its type
    */
   renderItem(item, profileData) {
-    // Check if it's a Create activity with a Note
-    if (item.type === 'Create' && item.object && (item.object.type === 'Note' || this.hasAttribute('include-posts') && item.object.type === 'Article')) {
+    // Check if it's a Create activity with a Note or Article
+    if (item.type === 'Create' && item.object && (item.object.type === 'Note' || (this.hasAttribute('include-posts') && item.object.type === 'Article'))) {
       const note = item.object;
       const published = note.published;
       let attachment = '';
 
-      // Handle attachments (images)
-      if (note.attachment && note.attachment.type === 'Image') {
-        attachment = `<img class="feed-item-image" src="${note.attachment.url}" alt="Attached image">`;
+      // Handle attachments (images for Notes)
+      if (note.attachment) {
+        const attachments = Array.isArray(note.attachment) ? note.attachment : [note.attachment];
+        const image = attachments.find(a => a.type === 'Image');
+        if (image) {
+          attachment = `<img class="feed-item-image" src="${image.url}" alt="Attached image">`;
+        }
+      } 
+      
+      // Handle feature image (for Articles)
+      if (!attachment && note.image) {
+        const imageUrl = typeof note.image === 'string' ? note.image : note.image.url;
+        if (imageUrl) {
+          attachment = `<img class="feed-item-image" src="${imageUrl}" alt="Article feature image">`;
+        }
       }
 
       return `
@@ -354,11 +376,15 @@ class GhostActivityPubEmbed extends HTMLElement {
               </div>
             </div>
             <div class="feed-item-content" part="feed-item-content">
-              ${note.type === 'Note' ? note.content : `<a href="${note.url}" target="_top" class="feed-item-article-preview">
-                <h3>${note.name}</h3>
-                <p>${note.summary || ''}</p>
+              ${note.type === 'Note' ? note.content : `
+              <a href="${note.url}" target="_top" class="feed-item-article-preview">
+                ${attachment ? attachment : ''}
+                <div class="feed-item-article-info">
+                  <h3>${note.name}</h3>
+                  <p>${note.summary || ''}</p>
+                </div>
               </a>`}
-              ${attachment}
+              ${note.type === 'Note' ? attachment : ''}
             </div>
           </div>
         `;
