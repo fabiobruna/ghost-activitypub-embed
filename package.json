@@ -9,6 +9,7 @@
   ],
   "scripts": {
     "dev": "npx serve -p 8000",
+    "build": "npx uglify-js ghap-embed.js -o ghap-embed.min.js --compress --mangle",
     "test": "echo \"Error: no test specified\" && exit 1",
     "semantic-release": "semantic-release"
   },
